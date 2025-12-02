@@ -1,4 +1,4 @@
-import Types from "mongoose";
+import {Types} from "mongoose";
 import { baseDto } from "../../common/dto/base.dto";
 
 export interface IWorkingHour {

@@ -9,8 +9,6 @@ interface payload {
 }
 
 
-
-
 export const isValidPassword = async (value : string , password : string)=>{
   const compare = await bcrypt.compare(value , password);
   return compare ;

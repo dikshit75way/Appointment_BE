@@ -1,14 +1,20 @@
 import mongoose from "mongoose";
 import { IDoctor } from "./doctor.dto";
 import Doctor from "./doctor.schema";
+import { Types } from "mongoose";
+export const addDoctor = async (
+  userId: Types.ObjectId,
+  data: Partial<IDoctor>
+) => {
 
-export const  addDoctor = async ( userId : string , data : Omit<IDoctor , "userId">)=>{
-   const result = await Doctor.create({
-     ...data , 
-     userId : userId
-   })
-   return result ;
-}
+  console.log("the debbuging data for doctor profile" , data);
+  const result = await Doctor.create({
+    ...data,
+    userId
+  });
+
+  return result;
+};
 
 export const getDoctors = async ()=>{
  return await Doctor.find();
@@ -21,7 +27,7 @@ export const getSingleDoctor = async (userId: mongoose.Types.ObjectId) => {
 
 
 export const getdocterById = async (id : string)=>{
-  const doctor = await Doctor.findById(id)
+  const doctor = await Doctor.findById(id).lean()
   return doctor ;
 }
 
